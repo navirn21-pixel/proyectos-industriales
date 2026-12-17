@@ -1,0 +1,18 @@
+# Binarios compilados
+sensor
+*.exe
+*.out
+*.o
+*.a
+*.so
+*.dll
+
+# PlatformIO / Arduino
+.pio/
+.vscode/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
