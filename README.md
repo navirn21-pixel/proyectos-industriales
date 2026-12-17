@@ -11,7 +11,17 @@ Portafolio de **Ivan Rodriguez Nuñez**, estudiante de Ingeniería Electrónica 
 - Linux, Git y PlatformIO
 - Instrumentación y monitoreo de variables industriales
 
-## Proyecto actual
+## Proyectos principales
+
+1. [`01-proyecto-integrador-esp32`](01-proyecto-integrador-esp32/) — ESP32 con DHT11, servidor web, API JSON, MQTT y alerta LED.
+2. [`02-esp32-mqtt-dht11`](02-esp32-mqtt-dht11/) — publicación MQTT de temperatura y humedad.
+3. [`03-esp32-webserver-dht11`](03-esp32-webserver-dht11/) — monitor web local y endpoint JSON.
+4. [`04-pid-termostato-esp32`](04-pid-termostato-esp32/) — cálculo PID con consigna por potenciómetro, en desarrollo.
+5. [`05-comunicacion-serial-esp32-arduino`](05-comunicacion-serial-esp32-arduino/) — maestro ESP32 y esclavo Arduino con protocolo serial propio.
+6. [`06-sistema-alerta-fisico-arduino`](06-sistema-alerta-fisico-arduino/) — alertas físicas con LEDs y zumbador.
+7. [`ejercicios-basicos`](ejercicios-basicos/) — DHT11, PWM, botón y semáforo LED.
+
+## Proyecto en C
 
 ### Monitoreo industrial de sensores en C
 
@@ -28,13 +38,14 @@ gcc sensor.c -o sensor
 ./sensor
 ```
 
-## Proyectos en preparación
+## Siguientes mejoras
 
-- **ESP32 + MQTT + Node-RED:** lectura de sensores, publicación de datos, alarmas y dashboard.
-- **Control PID con ESP32:** consigna, variable medida, salida PWM, registro de respuesta y comparación de desempeño.
-- **Comunicaciones industriales:** ejercicios de Modbus y registro de datos para monitoreo.
+- Agregar fotografías, diagramas de conexión y demostraciones de los montajes.
+- Conectar el proyecto integrador con un dashboard Node-RED documentado.
+- Cerrar el lazo PID con salida PWM, anti-windup y gráfica de respuesta.
+- Migrar la comunicación serial propia a Modbus RTU real con CRC y mapa de registros.
 
-> Cada proyecto se publicará con código, diagrama de conexión, fotografías del montaje y resultados medidos cuando esté terminado y verificado.
+> Las credenciales Wi-Fi fueron reemplazadas por marcadores. Cada proyecto indica sus limitaciones conocidas para no presentar prototipos de aprendizaje como sistemas industriales terminados.
 
 ## Objetivo profesional
 
