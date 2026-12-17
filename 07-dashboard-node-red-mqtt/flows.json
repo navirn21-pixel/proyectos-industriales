@@ -1,0 +1,437 @@
+[
+  {
+    "id": "tab_scada",
+    "type": "tab",
+    "label": "SCADA ESP32",
+    "disabled": false,
+    "info": "Dashboard MQTT para el proyecto integrador ESP32."
+  },
+  {
+    "id": "broker_hivemq",
+    "type": "mqtt-broker",
+    "name": "HiveMQ público",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_base",
+    "type": "ui-base",
+    "name": "Dashboard SCADA",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 3,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": true
+  },
+  {
+    "id": "ui_theme",
+    "type": "ui-theme",
+    "name": "Tema SCADA",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#0094ce",
+      "bgPage": "#eeeeee",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "ui_page",
+    "type": "ui-page",
+    "name": "Planta 1",
+    "ui": "ui_base",
+    "path": "/planta-1",
+    "icon": "factory",
+    "layout": "grid",
+    "theme": "ui_theme",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "group_estado",
+    "type": "ui-group",
+    "name": "Estado actual",
+    "page": "ui_page",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default"
+  },
+  {
+    "id": "group_historial",
+    "type": "ui-group",
+    "name": "Historial",
+    "page": "ui_page",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": true,
+    "disabled": false,
+    "groupType": "default"
+  },
+  {
+    "id": "mqtt_in",
+    "type": "mqtt in",
+    "z": "tab_scada",
+    "name": "ESP32 planta/sensor1",
+    "topic": "planta/sensor1",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "fn_procesar"
+      ]
+    ]
+  },
+  {
+    "id": "inject_sim",
+    "type": "inject",
+    "z": "tab_scada",
+    "name": "Simulador (activar para probar)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "fn_simulador"
+      ]
+    ],
+    "d": true
+  },
+  {
+    "id": "fn_simulador",
+    "type": "function",
+    "z": "tab_scada",
+    "name": "Generar datos simulados",
+    "func": "const t = Date.now() / 60000;\nconst temp = 27 + Math.sin(t) * 5 + Math.random();\nconst hum = 55 + Math.cos(t) * 10 + Math.random() * 2;\nmsg.payload = { temp: Number(temp.toFixed(1)), hum: Number(hum.toFixed(1)) };\nmsg.topic = 'planta/sensor1';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 220,
+    "wires": [
+      [
+        "fn_procesar"
+      ]
+    ]
+  },
+  {
+    "id": "fn_procesar",
+    "type": "function",
+    "z": "tab_scada",
+    "name": "Validar, clasificar y separar",
+    "func": "let data = msg.payload;\nif (typeof data === 'string') {\n    try { data = JSON.parse(data); } catch (e) { node.warn('JSON MQTT inválido'); return null; }\n}\nconst temp = Number(data.temp ?? data.temperatura);\nconst hum = Number(data.hum ?? data.humedad);\nif (!Number.isFinite(temp) || !Number.isFinite(hum)) {\n    node.warn('Lectura inválida: se esperaban temp y hum numéricos');\n    return null;\n}\nlet nivel = 'NORMAL';\nif (temp >= 40) nivel = 'EMERGENCIA';\nelse if (temp >= 30) nivel = 'CRITICO';\nelse if (temp >= 25) nivel = 'ADVERTENCIA';\nconst ahora = new Date();\nconst estado = `${nivel} · ${temp.toFixed(1)} °C · ${hum.toFixed(1)} % · ${ahora.toLocaleTimeString('es-MX')}`;\nlet alarma = null;\nconst ultima = flow.get('ultimaAlarma') || 0;\nif (temp >= 30 && Date.now() - ultima >= 60000) {\n    flow.set('ultimaAlarma', Date.now());\n    alarma = { payload: `ALARMA ${nivel}: temperatura ${temp.toFixed(1)} °C` };\n}\nnode.status({ fill: temp >= 30 ? 'red' : temp >= 25 ? 'yellow' : 'green', shape: 'dot', text: estado });\nreturn [\n    { payload: temp, topic: 'Temperatura °C' },\n    { payload: hum, topic: 'Humedad %' },\n    { payload: estado },\n    alarma\n];",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 120,
+    "wires": [
+      [
+        "gauge_temp",
+        "chart_temp"
+      ],
+      [
+        "gauge_hum",
+        "chart_hum"
+      ],
+      [
+        "text_estado"
+      ],
+      [
+        "notification_alarma"
+      ]
+    ]
+  },
+  {
+    "id": "gauge_temp",
+    "type": "ui-gauge",
+    "z": "tab_scada",
+    "name": "Temperatura",
+    "group": "group_estado",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 4,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Temperatura",
+    "alwaysShowTitle": true,
+    "units": "°C",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#2ca02c"
+      },
+      {
+        "from": 25,
+        "color": "#ffbf00"
+      },
+      {
+        "from": 30,
+        "color": "#ff7f0e"
+      },
+      {
+        "from": 40,
+        "color": "#d62728"
+      }
+    ],
+    "min": 0,
+    "max": 50,
+    "className": "",
+    "x": 760,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "gauge_hum",
+    "type": "ui-gauge",
+    "z": "tab_scada",
+    "name": "Humedad",
+    "group": "group_estado",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 4,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Humedad",
+    "alwaysShowTitle": true,
+    "units": "%",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#ff7f0e"
+      },
+      {
+        "from": 30,
+        "color": "#2ca02c"
+      },
+      {
+        "from": 70,
+        "color": "#0095ff"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "className": "",
+    "x": 760,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "text_estado",
+    "type": "ui-text",
+    "z": "tab_scada",
+    "name": "Estado",
+    "group": "group_estado",
+    "order": 3,
+    "width": 4,
+    "height": 3,
+    "label": "Estado del sensor",
+    "format": "{{msg.payload}}",
+    "layout": "col-center",
+    "style": false,
+    "font": "Helvetica",
+    "fontSize": 18,
+    "color": "#333333",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 760,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "chart_temp",
+    "type": "ui-chart",
+    "z": "tab_scada",
+    "name": "Historial temperatura",
+    "group": "group_historial",
+    "label": "Temperatura",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "yAxisLabel": "°C",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "50",
+    "action": "append",
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "colors": [
+      "#d62728"
+    ],
+    "width": 6,
+    "height": 6,
+    "interpolation": "linear",
+    "className": "",
+    "x": 760,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "chart_hum",
+    "type": "ui-chart",
+    "z": "tab_scada",
+    "name": "Historial humedad",
+    "group": "group_historial",
+    "label": "Humedad",
+    "order": 2,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "yAxisLabel": "%",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "action": "append",
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "colors": [
+      "#0095ff"
+    ],
+    "width": 6,
+    "height": 6,
+    "interpolation": "linear",
+    "className": "",
+    "x": 760,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "notification_alarma",
+    "type": "ui-notification",
+    "z": "tab_scada",
+    "name": "Alarma temperatura",
+    "ui": "ui_base",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#d62728",
+    "displayTime": "10",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Entendido",
+    "allowConfirm": false,
+    "showInput": false,
+    "raw": false,
+    "className": "",
+    "x": 760,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "comment_uso",
+    "type": "comment",
+    "z": "tab_scada",
+    "name": "Uso: ESP32 publica {temp,hum} en planta/sensor1. El simulador viene desactivado.",
+    "info": "Activa el nodo inject Simulador solo para probar sin hardware. Para uso real, cambia el broker público por uno privado con autenticación y TLS.",
+    "x": 430,
+    "y": 40,
+    "wires": []
+  }
+]

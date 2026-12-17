@@ -1,0 +1,1 @@
+{"dependencies":{"@flowfuse/node-red-dashboard":"^1.0.0","node-red":"^4.0.0"},"description":"Dashboard Node-RED tipo SCADA para telemetría MQTT de ESP32","engines":{"node":">=18"},"name":"dashboard-node-red-mqtt-esp32","private":true,"scripts":{"start":"node-red --userDir .node-red --port 1880 flows.json"},"version":"1.0.0"}

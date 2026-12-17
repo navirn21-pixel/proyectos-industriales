@@ -19,7 +19,8 @@ Portafolio de **Ivan Rodriguez Nuñez**, estudiante de Ingeniería Electrónica 
 4. [`04-pid-termostato-esp32`](04-pid-termostato-esp32/) — cálculo PID con consigna por potenciómetro, en desarrollo.
 5. [`05-comunicacion-serial-esp32-arduino`](05-comunicacion-serial-esp32-arduino/) — maestro ESP32 y esclavo Arduino con protocolo serial propio.
 6. [`06-sistema-alerta-fisico-arduino`](06-sistema-alerta-fisico-arduino/) — alertas físicas con LEDs y zumbador.
-7. [`ejercicios-basicos`](ejercicios-basicos/) — DHT11, PWM, botón y semáforo LED.
+7. [`07-dashboard-node-red-mqtt`](07-dashboard-node-red-mqtt/) — dashboard tipo SCADA con medidores, historial y alarmas MQTT.
+8. [`ejercicios-basicos`](ejercicios-basicos/) — DHT11, PWM, botón y semáforo LED.
 
 ## Proyecto en C
 
@@ -41,7 +42,7 @@ gcc sensor.c -o sensor
 ## Siguientes mejoras
 
 - Agregar fotografías, diagramas de conexión y demostraciones de los montajes.
-- Conectar el proyecto integrador con un dashboard Node-RED documentado.
+- Capturar el dashboard Node-RED funcionando con datos reales del ESP32.
 - Cerrar el lazo PID con salida PWM, anti-windup y gráfica de respuesta.
 - Migrar la comunicación serial propia a Modbus RTU real con CRC y mapa de registros.
 
