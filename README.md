@@ -51,3 +51,8 @@ gcc sensor.c -o sensor
 ## Objetivo profesional
 
 Desarrollar soluciones de automatización, instrumentación y monitoreo para manufactura, energía y Oil & Gas, combinando electrónica, programación y control de procesos.
+
+## Contacto
+
+- LinkedIn: https://www.linkedin.com/in/ivan-núñez-625885316
+- GitHub: https://github.com/navirn21-pixel
