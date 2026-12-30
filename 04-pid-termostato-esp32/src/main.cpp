@@ -36,11 +36,11 @@ void loop() {
   float D = Kd*(error-errorAnterior)/dt;// tú lo calculas
   float integralTentativa = integral + Ki * error * dt;
   float salidaSinSaturar = P + integralTentativa + D;
-  bool noIntegrar = (error < 0 && salidaSinSaturar == 0) || (error > 0 && salidaSinSaturar == 100);
+  bool noIntegrar = (error < 0 && salidaSinSaturar < 0) || (error > 0 && salidaSinSaturar > 100);
   if(!noIntegrar){
     integral=integralTentativa;
   }
-  float salida = P + integral + D;
+  float salida = constrain(P + integral + D,0,100);
   errorAnterior=error;
   tiempoAnterior=millis();
 
