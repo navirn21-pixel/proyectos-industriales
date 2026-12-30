@@ -33,6 +33,12 @@ void loop() {
   // Dentro del loop calcula:
   float dt = (millis() - tiempoAnterior) / 1000.0; // tiempo en segundos
   float P = Kp * error;
+  float integralTentativa = integral + ki * error * dt;
+  float salidaSinSaturar = P + integralTentativa + D;
+  bool noIntegrar = (error < 0 && salidaSinSaturar == 0) || (error > 0 && salidaSinSaturar == 100)
+  if(noIntegrar){
+    integral=IntegralTentativa;
+  }
   integral = integral +(Ki*error*dt);
   float D = Kd*(error-errorAnterior)/dt;// tú lo calculas
   float salida = P + integral + D;
