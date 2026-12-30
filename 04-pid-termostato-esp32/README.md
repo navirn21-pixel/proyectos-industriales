@@ -9,6 +9,7 @@ Cálculo de un controlador PID para termostato usando DHT11 como variable de pro
 - Consigna escalada de 20 a 40 °C.
 - Ganancias iniciales: Kp = 2.0, Ki = 0.1 y Kd = 0.5.
 - Imprime consigna, temperatura, error, términos P/I/D y salida calculada.
+- Se agrego anti-windup por integración condicional y saturación de salida(0-100)
 
 ## Estado actual
 
@@ -18,5 +19,4 @@ La salida PID todavía **no acciona un actuador**; el proyecto está en etapa de
 
 - Inicializar correctamente el tiempo para el primer cálculo de `dt`.
 - Validar lecturas inválidas del DHT11.
-- Agregar saturación de salida, anti-windup y filtrado derivativo.
 - Conectar la salida a PWM y registrar la respuesta para sintonizar el controlador.
